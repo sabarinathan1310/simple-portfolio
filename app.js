@@ -56,11 +56,46 @@
     return image;
   }
 
+  let activeCategory = "All";
+
+  function renderProjectFilters() {
+    const container = $("#project-filters");
+    if (!container) return;
+
+    const categories = [
+      "All",
+      ...new Set(data.projects.map((project) => project.category).filter(Boolean)),
+    ];
+
+    container.innerHTML = "";
+    categories.forEach((category) => {
+      const btn = el("button", "project-filter-btn", category);
+      btn.type = "button";
+      const isActive = category === activeCategory;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+
+      btn.addEventListener("click", () => {
+        if (activeCategory === category) return;
+        activeCategory = category;
+        renderProjectFilters();
+        renderProjects();
+      });
+
+      container.appendChild(btn);
+    });
+  }
+
   function renderProjects() {
     const grid = $("#projects-grid");
     grid.innerHTML = "";
 
-    data.projects.forEach((project, projectIndex) => {
+    const filteredProjects =
+      activeCategory === "All"
+        ? data.projects
+        : data.projects.filter((project) => project.category === activeCategory);
+
+    filteredProjects.forEach((project, projectIndex) => {
       const card = el("article", "project-card");
       const thumb = el("div", "project-thumb");
       if (project.thumbnailFit === "contain") {
@@ -170,6 +205,7 @@
   }
 
   hydrateProfile();
+  renderProjectFilters();
   renderProjects();
   initInteractions();
 
