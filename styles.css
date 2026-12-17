@@ -3,12 +3,12 @@
   --surface: #ffffff;
   --surface-soft: #eaf1f8;
   --ink: #172033;
-  --ink-muted: #586579;
+  --ink-muted: #334155;
   --accent: #2e8b57;
   --accent-hover: #247248;
   --border: #e2e7ee;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --radius: 14px;
   --container: 1080px;
   --header-h: 64px;
@@ -192,6 +192,7 @@ button {
   max-width: 13ch;
   margin: 0 0 24px;
   color: var(--accent);
+  font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -280,8 +281,9 @@ button {
 
 .section-title {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
@@ -382,14 +384,57 @@ button {
 
 .project-title {
   margin: 0;
-  font-size: 1.18rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   line-height: 1.35;
 }
 
 .project-desc {
-  margin: 9px 0 16px;
+  margin: 9px 0 14px;
   color: var(--ink-muted);
   font-size: 0.94rem;
+}
+
+.project-details {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-detail-item {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.project-detail-item::marker {
+  color: var(--accent);
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tech-tag {
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .project-links {

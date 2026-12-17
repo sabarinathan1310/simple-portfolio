@@ -97,6 +97,60 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: 10,
+      title: "Weather Web App",
+      category: "Web Development",
+      description:
+        "A real-time weather forecast web application displaying live temperature, humidity, wind speed, and geographic coordinates for searched cities.",
+      details: [
+        "Implemented dynamic city search with live REST API fetching and loading-state feedback.",
+        "Engineered a responsive weather card displaying temperature, condition icons, latitude/longitude coordinates, humidity, and wind speed.",
+        "Crafted a clean, centered UI with Vite and CSS3 and deployed on Vercel.",
+      ],
+      tech: ["Vite", "JavaScript", "CSS3", "REST API", "Vercel"],
+      image: "./images/weather-web-app.webp",
+      thumbnailFit: "contain",
+      thumbnailBackground: "#b58b9a",
+      github: "https://github.com/sabarinathan1310/weather-web-app",
+      demo: "https://weatherzzz.vercel.app/",
+    },
+    {
+      id: 11,
+      title: "Adviser",
+      category: "Web Development",
+      description:
+        "A minimalist advice generator web application that fetches random advice quotes on demand and tracks how many pieces of advice have been read.",
+      details: [
+        "Integrated asynchronous REST API requests with loading-state handling to fetch and display fresh advice quotes.",
+        "Implemented a live session counter tracking the total number of advice quotes read by the user.",
+        "Designed a distraction-free, centered layout with responsive styling and deployed on Vercel.",
+      ],
+      tech: ["JavaScript", "HTML5", "CSS3", "REST API", "Vercel"],
+      image: "./images/adviser.webp",
+      thumbnailFit: "contain",
+      thumbnailBackground: "#d5e0de",
+      github: "https://github.com/sabarinathan1310/Adviser",
+      demo: "https://advissor.vercel.app/",
+    },
+    {
+      id: 9,
+      title: "QR Code Generator",
+      category: "Web Development",
+      description:
+        "A lightweight React and Vite web application for converting text or URLs into scannable QR codes with custom sizing and instant PNG download.",
+      details: [
+        "Built controlled form inputs, async loading states, and REST API integration with the QR Server API.",
+        "Implemented custom output dimension controls, instant in-browser preview, and one-click PNG export via Blob conversion.",
+        "Crafted a clean, centered, responsive CSS interface deployed seamlessly on Netlify.",
+      ],
+      tech: ["React", "Vite", "CSS3", "REST API", "Netlify"],
+      image: "./images/qr-code-generator.webp",
+      thumbnailFit: "contain",
+      thumbnailBackground: "#ffffff",
+      github: "https://github.com/sabarinathan1310/QR-Code-Generator",
+      demo: "https://qrcodegeneratorz.netlify.app/",
+    },
+    {
       id: 5,
       title: "Spice Slice Restaurant",
       category: "Web Development",
@@ -133,11 +187,11 @@ window.PORTFOLIO_DATA = {
       title: "HS Caterings",
       category: "Web Development",
       description:
-        "An event planning and celebration management web application showcasing curated event experiences, services, testimonials, and direct booking pathways.",
+        "An event planning and catering web application showcasing curated celebration packages, service offerings, testimonials, and direct booking pathways.",
       details: [
-        "Designed curated event showcases covering birthday parties, weddings, corporate events, and private celebrations.",
+        "Designed curated event showcases covering birthday parties, weddings, corporate gatherings, and private celebrations.",
         "Built a six-service offering section, client testimonials, and an interactive Lightbox photo gallery using WordPress and Elementor.",
-        "Integrated direct WhatsApp, phone, and email inquiry pathways with responsive navigation, deployed on Netlify.",
+        "Integrated direct WhatsApp, phone, and email inquiry pathways with responsive navigation deployed on Netlify.",
       ],
       tech: ["WordPress", "Astra", "Elementor", "Responsive Design", "Netlify"],
       image: "./images/hs-caterings.webp",
@@ -151,9 +205,9 @@ window.PORTFOLIO_DATA = {
       description:
         "A classic arcade Snake Game built with vanilla JavaScript and HTML5 Canvas featuring grid-based movement, live score tracking, and pause controls.",
       details: [
-        "Built a 500x500 HTML5 Canvas game board with arrow-key steering and dynamic food spawning.",
+        "Engineered a 500x500 HTML5 Canvas game board with responsive arrow-key steering and dynamic food spawning.",
         "Implemented real-time score tracking, Spacebar pause/resume toggling, and boundary collision Game Over detection.",
-        "Engineered with lightweight vanilla HTML5, CSS3, and JavaScript with zero external dependencies, deployed on Netlify.",
+        "Built with lightweight vanilla HTML5, CSS3, and JavaScript with zero external dependencies, deployed on Netlify.",
       ],
       tech: ["JavaScript", "HTML5 Canvas", "CSS3", "Netlify"],
       image: "./images/snake-game.webp",
@@ -162,18 +216,19 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 1,
-      title: "Finding Missing Person Using AI",
+      title: "Finding Missing Persons Using AI",
       category: "AI & ML",
       description:
-        "Developed an advanced AI facial recognition system to search and identify missing persons from images.",
+        "An AI-powered facial recognition system designed to search, match, and identify missing persons from uploaded images.",
       details: [
-        "Developed AI system to identify missing persons from images using facial recognition algorithms.",
-        "Built deep learning face detection pipeline with preprocessing for varied lighting conditions to ensure high accuracy.",
+        "Implemented a deep learning facial recognition pipeline using Python and OpenCV to match missing person records.",
+        "Engineered image preprocessing workflows to handle varied lighting conditions and improve detection accuracy.",
+        "Built dedicated user portal and admin management interfaces to streamline case submission and search workflows.",
       ],
       tech: ["Python", "OpenCV", "Face Recognition", "Deep Learning"],
       images: [
-        "./images/missing-person-portal.webp",
-        "./images/missing-person-admin.webp",
+        "./images/missing-person-portal.png",
+        "./images/missing-person-admin.png",
       ],
       github: "https://github.com/sabarinathan1310/Finding-Missing-Person-Using-AI",
       demo: "",
@@ -183,11 +238,11 @@ window.PORTFOLIO_DATA = {
       title: "Pong Game",
       category: "Games",
       description:
-        "A simple two-player Pong Game built using Python's Turtle graphics module, recreating the classic arcade experience.",
+        "A classic two-player arcade Pong Game built with Python's Turtle graphics module featuring responsive paddle physics and live scoring.",
       details: [
-        "Built two-player local gameplay with responsive keyboard controls for paddle movement.",
-        "Implemented real-time score tracking and dynamic ball speed scaling after paddle collisions.",
-        "Configured game logic with a winning condition threshold declaring a winner at 10 points.",
+        "Implemented local two-player gameplay with responsive keyboard controls for smooth paddle movement.",
+        "Engineered real-time score tracking and dynamic ball speed scaling after each paddle collision.",
+        "Configured automated match logic declaring a winner upon reaching the 10-point threshold.",
       ],
       tech: ["Python", "Turtle Graphics", "Time Module"],
       image: "./images/pong-game.webp",
@@ -201,11 +256,11 @@ window.PORTFOLIO_DATA = {
       title: "Breakout Game",
       category: "Games",
       description:
-        "A classic arcade Breakout Game developed using Python and Pygame featuring full physics and collision detection.",
+        "A classic arcade Breakout Game developed using Python and Pygame featuring brick-grid generation, real-time physics, and collision detection.",
       details: [
-        "Developed brick wall grid generator rendering 60 destroyable bricks across 10 columns and 6 rows.",
-        "Engineered real-time collision detection logic handling ball bounces off the paddle, wall, and brick boundaries.",
-        "Built automated game status flow orchestrating Game Over and Win screen states running at 60 FPS.",
+        "Built a dynamic brick-wall generator rendering 60 destructible bricks across 10 columns and 6 rows.",
+        "Engineered real-time collision detection handling ball rebounds across paddle, wall, and brick boundaries.",
+        "Implemented automated game-state transitions orchestrating Game Over and Win screens at 60 FPS.",
       ],
       tech: ["Python", "Pygame"],
       image: "./images/breakout-game.webp",

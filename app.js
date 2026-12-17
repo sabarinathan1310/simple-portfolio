@@ -44,11 +44,23 @@
 
   }
 
+  function createProjectImage(src, alt, isPriority) {
+    const image = document.createElement("img");
+    image.src = src;
+    image.alt = alt;
+    image.loading = "eager";
+    image.decoding = "async";
+    if (isPriority) {
+      image.fetchPriority = "high";
+    }
+    return image;
+  }
+
   function renderProjects() {
     const grid = $("#projects-grid");
     grid.innerHTML = "";
 
-    data.projects.forEach((project) => {
+    data.projects.forEach((project, projectIndex) => {
       const card = el("article", "project-card");
       const thumb = el("div", "project-thumb");
       if (project.thumbnailFit === "contain") {
@@ -56,25 +68,23 @@
         thumb.style.backgroundColor = project.thumbnailBackground;
       }
 
+      const isPriority = projectIndex < 2;
       const images = project.images || (project.image ? [project.image] : []);
       if (images.length > 1) {
         thumb.classList.add("project-thumb-slideshow");
         images.forEach((src, index) => {
-          const image = document.createElement("img");
-          image.src = src;
-          image.alt = `${project.title} app screenshot ${index + 1} of ${images.length}`;
-          image.loading = "lazy";
-          image.decoding = "async";
+          const image = createProjectImage(
+            src,
+            `${project.title} app screenshot ${index + 1} of ${images.length}`,
+            isPriority && index === 0
+          );
           image.style.setProperty("--slide-index", index);
           thumb.appendChild(image);
         });
       } else if (images.length === 1) {
-        const image = document.createElement("img");
-        image.src = images[0];
-        image.alt = `${project.title} screenshot`;
-        image.loading = "lazy";
-        image.decoding = "async";
-        thumb.appendChild(image);
+        thumb.appendChild(
+          createProjectImage(images[0], `${project.title} screenshot`, isPriority)
+        );
       } else {
         thumb.appendChild(el("span", "project-thumb-placeholder", project.title));
       }
@@ -82,6 +92,24 @@
       const body = el("div", "project-body");
       const title = el("h3", "project-title", project.title);
       const description = el("p", "project-desc", project.description);
+      body.append(title, description);
+
+      if (Array.isArray(project.details) && project.details.length > 0) {
+        const detailsList = el("ul", "project-details");
+        project.details.forEach((detailText) => {
+          detailsList.appendChild(el("li", "project-detail-item", detailText));
+        });
+        body.appendChild(detailsList);
+      }
+
+      if (Array.isArray(project.tech) && project.tech.length > 0) {
+        const techList = el("ul", "project-tech");
+        project.tech.forEach((techName) => {
+          techList.appendChild(el("li", "project-tech-tag", techName));
+        });
+        body.appendChild(techList);
+      }
+
       const links = el("div", "project-links");
       [
         ["GitHub", project.github, "github"],
@@ -95,7 +123,7 @@
         links.appendChild(link);
       });
 
-      body.append(title, description, links);
+      body.append(links);
       card.append(thumb, body);
       grid.appendChild(card);
     });
