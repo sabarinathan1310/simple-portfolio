@@ -215,6 +215,24 @@ window.PORTFOLIO_DATA = {
       demo: "https://simple-snake-games.netlify.app/",
     },
     {
+      id: 12,
+      title: "Color Flipper",
+      category: "Web Development",
+      description:
+        "An interactive color generator web utility that dynamically flips the page background to random hexadecimal colors with live hex code readouts.",
+      details: [
+        "Implemented random hexadecimal color generation triggered on demand via a single-click interactive control.",
+        "Engineered real-time DOM manipulation to update the page background color and synchronize the header hex code readout.",
+        "Designed a clean, minimalist layout with a fixed white navigation bar and centered action button, deployed on Vercel.",
+      ],
+      tech: ["JavaScript", "HTML5", "CSS3", "DOM Manipulation", "Vercel"],
+      image: "./images/color-flipper.webp",
+      thumbnailFit: "contain",
+      thumbnailBackground: "#a67683",
+      github: "https://github.com/sabarinathan1310/Color-Flipper",
+      demo: "https://colorr-flipperr.vercel.app/",
+    },
+    {
       id: 1,
       title: "Finding Missing Persons Using AI",
       category: "AI & ML",
