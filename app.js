@@ -69,7 +69,11 @@
 
     container.innerHTML = "";
     categories.forEach((category) => {
-      const btn = el("button", "project-filter-btn", category);
+      const count =
+        category === "All"
+          ? data.projects.length
+          : data.projects.filter((project) => project.category === category).length;
+      const btn = el("button", "project-filter-btn", `${category} (${count})`);
       btn.type = "button";
       const isActive = category === activeCategory;
       btn.classList.toggle("active", isActive);
